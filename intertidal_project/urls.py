@@ -19,7 +19,7 @@ from django.conf import settings
 from django.contrib import admin
 from django.contrib.auth import views as auth_views
 from django.urls import include, path
-from django.views.generic import RedirectView
+from health_check.views import HealthCheckView
 
 admin.site.site_header = "Intertidal"
 admin.site.site_title = "Intertidal"
@@ -27,7 +27,7 @@ admin.site.index_title = "Welcome to the Intertidal admin interface"
 
 urlpatterns = [
     # health check ping endpoint
-    path('health_check/', include('health_check.urls')),
+    path('health_check/', HealthCheckView.as_view(checks=['health_check.Cache', 'health_check.Database', 'health_check.Mail', 'health_check.Storage']), name="health_check",),
 
     # admin password reset endpoints (from https://docs.djangoproject.com/en/5.0/ref/contrib/admin/#adding-a-password-reset-feature)
     path("admin/password_reset/", auth_views.PasswordResetView.as_view(), name="admin_password_reset"),
